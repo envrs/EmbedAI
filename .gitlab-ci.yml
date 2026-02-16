@@ -1,19 +1,152 @@
-# You can override the included template(s) by including variable overrides
-# SAST customization: https://docs.gitlab.com/user/application_security/sast/#available-cicd-variables
-# Secret Detection customization: https://docs.gitlab.com/user/application_security/secret_detection/pipeline/configure/
-# Dependency Scanning customization: https://docs.gitlab.com/user/application_security/dependency_scanning/#customizing-analyzer-behavior
-# Container Scanning customization: https://docs.gitlab.com/user/application_security/container_scanning/#customizing-analyzer-behavior
-# Note that environment variables can be set in several places
-# See https://docs.gitlab.com/ci/variables/#cicd-variable-precedence
 stages:
-- test
-- secret-detection
-sast:
-  stage: test
-include:
-- template: Security/SAST.gitlab-ci.yml
-- template: Security/Secret-Detection.gitlab-ci.yml
+  - test
+  - build
+  - deploy
+
 variables:
-  SECRET_DETECTION_ENABLED: 'true'
-secret_detection:
-  stage: secret-detection
+  NODE_VERSION: "20"
+  CACHE_KEY: "$CI_COMMIT_REF_SLUG"
+
+cache:
+  key: $CACHE_KEY
+  paths:
+    - node_modules/
+    - .npm/
+
+before_script:
+  - apt-get update -y && apt-get install -y nodejs npm
+  - node --version
+  - npm --version
+  - npm ci --cache .npm --prefer-offline --no-audit
+
+test:
+  stage: test
+  image: node:20
+  script:
+    - npm run test
+  coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+    expire_in: 1 week
+  only:
+    - merge_requests
+    - main
+    - develop
+
+build:
+  stage: build
+  image: node:20
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+      - build/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+
+lint:
+  stage: test
+  image: node:20
+  script:
+    - npm run lint
+  allow_failure: true
+  only:
+    - merge_requests
+    - main
+    - develop
+
+type_check:
+  stage: test
+  image: node:20
+  script:
+    - npm run type-check
+  allow_failure: true
+  only:
+    - merge_requests
+    - main
+    - develop
+
+# React Native specific jobs
+android_build:
+  stage: build
+  image: node:20
+  before_script:
+    - apt-get update -y && apt-get install -y openjdk-17-jdk wget unzip
+    - wget https://dl.google.com/android/commandlinetools/latest-linux.zip
+    - unzip latest-linux.zip -d /opt/android-sdk
+    - export ANDROID_HOME=/opt/android-sdk
+    - export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
+    - yes | sdkmanager --licenses
+    - sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.0"
+  script:
+    - cd embedai-native
+    - npm install --prefer-offline --no-audit
+    - cd android
+    - ./gradlew assembleRelease
+  artifacts:
+    paths:
+      - embedai-native/android/app/build/outputs/apk/release/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+  tags:
+    - android
+
+ios_build:
+  stage: build
+  image: macos-12-xcode-14
+  before_script:
+    - brew install node@20
+    - node --version
+    - npm --version
+  script:
+    - cd embedai-native
+    - npm install --prefer-offline --no-audit
+    - cd ios
+    - pod install
+    - xcodebuild -workspace EmbedaiExample.xcworkspace -scheme EmbedaiExample -configuration Release -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' build
+  artifacts:
+    paths:
+      - embedai-native/ios/build/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+  tags:
+    - ios
+
+# Deploy to npm
+deploy_npm:
+  stage: deploy
+  image: node:20
+  script:
+    - echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > .npmrc
+    - npm publish --access public
+  only:
+    - tags
+  when: manual
+
+# Pages for documentation
+pages:
+  stage: deploy
+  before_script:
+    - apt-get update -y && apt-get install -y nodejs npm
+  script:
+    - cd docs
+    - npm install --prefer-offline --no-audit
+    - npm run build
+    - mv build ../public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main

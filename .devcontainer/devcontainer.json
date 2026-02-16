@@ -1,0 +1,90 @@
+{
+  "name": "EmbedAI Development",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20",
+      "nodeGypDependencies": true
+    },
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "bradlc.vscode-tailwindcss",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "ms-vscode.vscode-json",
+        "expo.vscode-expo-tools",
+        "ms-vscode-remote.remote-containers",
+        "ms-vscode.remote-explorer",
+        "claudius.classic-terminal",
+        "ms-vscode.vscode-react-native",
+        "formulahendry.auto-rename-tag",
+        "christian-kohler.path-intellisense",
+        "ms-vscode.vscode-jest",
+        "ms-playwright.playwright"
+      ],
+      "settings": {
+        "typescript.preferences.importModuleSpecifier": "relative",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        "emmet.includeLanguages": {
+          "typescript": "html",
+          "typescriptreact": "html"
+        },
+        "files.associations": {
+          "*.js": "javascriptreact",
+          "*.jsx": "javascriptreact",
+          "*.ts": "typescriptreact",
+          "*.tsx": "typescriptreact"
+        },
+        "gitlab.duoCodeSuggestions.openTabsContext": true,
+        "gitlab.duoCodeSuggestions.enabled": true,
+        "terminal.integrated.shell.linux": "/bin/bash"
+      }
+    }
+  },
+  "forwardPorts": [8080, 19006, 19000, 19001, 19002],
+  "portsAttributes": {
+    "8080": {
+      "label": "Docs Server",
+      "onAutoForward": "notify"
+    },
+    "19006": {
+      "label": "Expo Go",
+      "onAutoForward": "notify"
+    },
+    "19000": {
+      "label": "Metro Bundler",
+      "onAutoForward": "notify"
+    },
+    "19001": {
+      "label": "Expo DevTools",
+      "onAutoForward": "notify"
+    },
+    "19002": {
+      "label": "Expo DevTools (Alternate)",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "npm install && npm run build",
+  "postStartCommand": "npm run dev",
+  "remoteUser": "node",
+  "mounts": [
+    "source=${localWorkspaceFolder}/node_modules,target=/workspaces/embedai/node_modules,type=volume"
+  ],
+  "runArgs": [
+    "--cap-add=SYS_PTRACE",
+    "--security-opt",
+    "seccomp=unconfined"
+  ]
+}

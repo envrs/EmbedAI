@@ -1,0 +1,5 @@
+{
+  "postCreateCommand": "npm install && npm run build",
+  "postStartCommand": "npm run dev",
+  "initializeCommand": "echo 'Initializing EmbedAI development environment...'"
+}
