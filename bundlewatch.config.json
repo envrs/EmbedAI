@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "path": "build/index.js",
+      "maxSize": "50kb",
+      "compression": "gzip"
+    },
+    {
+      "path": "build/index.esm.js",
+      "maxSize": "45kb",
+      "compression": "gzip"
+    }
+  ]
+}

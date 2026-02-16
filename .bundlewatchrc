@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "path": "build/index.js",
+      "maxSize": "50kb",
+      "compression": "gzip",
+      "track": true
+    },
+    {
+      "path": "build/index.esm.js", 
+      "maxSize": "45kb",
+      "compression": "gzip",
+      "track": true
+    }
+  ],
+  "defaultCompression": "gzip",
+  "ci": {
+    "trackBranches": ["main", "develop"],
+    "githubStatus": true
+  }
+}

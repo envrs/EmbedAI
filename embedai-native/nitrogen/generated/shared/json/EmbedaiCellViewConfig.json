@@ -1,0 +1,11 @@
+{
+  "uiViewClassName": "EmbedaiCellView",
+  "supportsRawText": false,
+  "bubblingEventTypes": {},
+  "directEventTypes": {},
+  "validAttributes": {
+    "isLast": true,
+    "index": true,
+    "hybridRef": true
+  }
+}

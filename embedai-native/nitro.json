@@ -1,0 +1,26 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["embedai"],
+  "ios": {
+    "iosModuleName": "Embedai"
+  },
+  "android": {
+    "androidNamespace": ["embedai"],
+    "androidCxxLibName": "Embedai"
+  },
+  "autolinking": {
+    "Embedai": {
+      "swift": "HybridEmbedai",
+      "kotlin": "HybridEmbedai"
+    },
+    "EmbedaiCellView": {
+      "swift": "HybridEmbedaiCellView",
+      "kotlin": "HybridEmbedaiCellView"
+    },
+    "EmbedaiComposer": {
+      "swift": "HybridEmbedaiComposer",
+      "kotlin": "HybridEmbedaiComposer"
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}
