@@ -14,13 +14,14 @@ cache:
     - .npm/
 
 before_script:
-  - export NVM_DIR="$HOME/.nvm"
-  - source /usr/local/opt/nvm/nvm.sh
-  - nvm use $NODE_VERSION
+  - apt-get update -y && apt-get install -y nodejs npm
+  - node --version
+  - npm --version
   - npm ci --cache .npm --prefer-offline --no-audit
 
 test:
   stage: test
+  image: node:20
   script:
     - npm run test
   coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
@@ -39,6 +40,7 @@ test:
 
 build:
   stage: build
+  image: node:20
   script:
     - npm run build
   artifacts:
@@ -52,6 +54,7 @@ build:
 
 lint:
   stage: test
+  image: node:20
   script:
     - npm run lint
   allow_failure: true
@@ -62,6 +65,7 @@ lint:
 
 type_check:
   stage: test
+  image: node:20
   script:
     - npm run type-check
   allow_failure: true
@@ -73,6 +77,15 @@ type_check:
 # React Native specific jobs
 android_build:
   stage: build
+  image: node:20
+  before_script:
+    - apt-get update -y && apt-get install -y openjdk-17-jdk wget unzip
+    - wget https://dl.google.com/android/commandlinetools/latest-linux.zip
+    - unzip latest-linux.zip -d /opt/android-sdk
+    - export ANDROID_HOME=/opt/android-sdk
+    - export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
+    - yes | sdkmanager --licenses
+    - sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.0"
   script:
     - cd embedai-native
     - npm ci
@@ -90,6 +103,11 @@ android_build:
 
 ios_build:
   stage: build
+  image: macos-12-xcode-14
+  before_script:
+    - brew install node@20
+    - node --version
+    - npm --version
   script:
     - cd embedai-native
     - npm ci
@@ -109,6 +127,7 @@ ios_build:
 # Deploy to npm
 deploy_npm:
   stage: deploy
+  image: node:20
   script:
     - echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > .npmrc
     - npm publish --access public
@@ -119,6 +138,8 @@ deploy_npm:
 # Pages for documentation
 pages:
   stage: deploy
+  before_script:
+    - apt-get update -y && apt-get install -y nodejs npm
   script:
     - cd docs
     - npm ci
