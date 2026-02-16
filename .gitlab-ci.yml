@@ -88,7 +88,7 @@ android_build:
     - sdkmanager "platform-tools" "platforms;android-33" "build-tools;33.0.0"
   script:
     - cd embedai-native
-    - npm ci
+    - npm install --prefer-offline --no-audit
     - cd android
     - ./gradlew assembleRelease
   artifacts:
@@ -110,7 +110,7 @@ ios_build:
     - npm --version
   script:
     - cd embedai-native
-    - npm ci
+    - npm install --prefer-offline --no-audit
     - cd ios
     - pod install
     - xcodebuild -workspace EmbedaiExample.xcworkspace -scheme EmbedaiExample -configuration Release -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' build
@@ -142,7 +142,7 @@ pages:
     - apt-get update -y && apt-get install -y nodejs npm
   script:
     - cd docs
-    - npm ci
+    - npm install --prefer-offline --no-audit
     - npm run build
     - mv build ../public
   artifacts:
