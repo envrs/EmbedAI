@@ -1,0 +1,11 @@
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <style>
+        .text { font: 800 80px Manrope, sans-serif; fill: #00f2ff; }
+        .glow { filter: drop-shadow(0 0 8px #00f2ff); }
+      </style>
+      <text x="0" y="80" class="text glow">[[</text>
+      <circle cx="50" cy="50" r="8" fill="#00f2ff" class="glow" />
+      <text x="58" y="80" class="text glow">]]</text>
+    </svg>
+  

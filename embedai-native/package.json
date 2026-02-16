@@ -1,0 +1,127 @@
+{
+  "name": "embedai-native",
+  "version": "0.4.0",
+  "author": "Fernando Rojo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/khulnasoft/embedai.git"
+  },
+  "main": "./lib/commonjs/index.js",
+  "module": "./lib/module/index.js",
+  "devDependencies": {
+    "@jamesacarr/eslint-formatter-github-actions": "^0.2.0",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@types/jest": "^29.5.12",
+    "@types/react": "19.1.1",
+    "nitrogen": "0.31.10",
+    "react": "19.1.1",
+    "react-native": "0.82",
+    "react-native-builder-bob": "^0.37.0",
+    "react-native-nitro-modules": "0.31.10",
+    "react-native-reanimated": "^3.17.0",
+    "conventional-changelog-conventionalcommits": "^9.1.0",
+    "semantic-release": "^24.2.9",
+    "typescript": "^5.8.3"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*",
+    "react-native-nitro-modules": "*",
+    "react-native-reanimated": ">=3.0.0"
+  },
+  "bugs": "https://gitlab.com/khulnasoft/embedai/issues",
+  "description": "embedai-native is a React Native package built with Nitro for native AI chat experiences",
+  "eslintConfig": {
+    "root": true,
+    "extends": [
+      "@react-native",
+      "prettier"
+    ],
+    "plugins": [
+      "prettier"
+    ],
+    "rules": {
+      "prettier/prettier": [
+        "warn",
+        {
+          "quoteProps": "consistent",
+          "singleQuote": true,
+          "tabWidth": 2,
+          "trailingComma": "es5",
+          "useTabs": false
+        }
+      ]
+    }
+  },
+  "eslintIgnore": [
+    "node_modules/",
+    "lib/"
+  ],
+  "files": [
+    "src",
+    "react-native.config.js",
+    "lib",
+    "nitrogen",
+    "cpp",
+    "nitro.json",
+    "android/build.gradle",
+    "android/fix-prefab.gradle",
+    "android/gradle.properties",
+    "android/CMakeLists.txt",
+    "android/src",
+    "ios/**/*.h",
+    "ios/**/*.m",
+    "ios/**/*.mm",
+    "ios/**/*.cpp",
+    "ios/**/*.swift",
+    "app.plugin.js",
+    "*.podspec",
+    "README.md"
+  ],
+  "homepage": "https://gitlab.com/khulnasoft/embedai#readme",
+  "keywords": [
+    "react-native",
+    "embedai-native",
+    "ai-chat",
+    "nitro-modules",
+    "native-ui"
+  ],
+  "license": "MIT",
+  "prettier": {
+    "trailingComma": "all",
+    "semi": false,
+    "singleQuote": true,
+    "arrowParens": "always",
+    "printWidth": 100,
+    "jsxSingleQuote": true
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "react-native": "src/index",
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "lib",
+    "targets": [
+      "commonjs",
+      "module",
+      [
+        "typescript",
+        {
+          "project": "tsconfig.json"
+        }
+      ]
+    ]
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "clean": "git clean -dfX",
+    "release": "semantic-release",
+    "build": "bun run typecheck && bob build",
+    "codegen": "nitrogen --logLevel=\"debug\" && bun run build && node post-script.js"
+  },
+  "source": "src/index",
+  "types": "./lib/typescript/src/index.d.ts"
+}

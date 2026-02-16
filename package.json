@@ -1,0 +1,119 @@
+{
+  "name": "embedai",
+  "version": "0.0.0-alpha.9",
+  "description": "Native primitives for building beautiful AI chat experiences in React Native",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "module": "build/index.esm.js",
+  "files": [
+    "build/",
+    "src/",
+    "embedai-native/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "expo-module build",
+    "build:watch": "expo-module build --watch",
+    "clean": "expo-module clean && rm -rf node_modules/.cache",
+    "lint": "expo-module lint",
+    "lint:fix": "expo-module lint --fix",
+    "test": "expo-module test",
+    "test:watch": "expo-module test --watch",
+    "test:coverage": "expo-module test --coverage",
+    "type-check": "tsc --noEmit",
+    "prepare": "expo-module prepare && bun test",
+    "prepublishOnly": "expo-module prepublishOnly && npm run test && npm run lint",
+    "expo-module": "expo-module",
+    "open:ios": "xed example/ios",
+    "open:android": "open -a \"Android Studio\" example/android",
+    "dev": "npm run build:watch",
+    "start": "npm run dev",
+    "docs:generate": "typedoc src/index.ts",
+    "docs:serve": "npm run docs:generate && http-server docs -p 8080",
+    "size:analyze": "bundlewatch",
+    "security:audit": "npm audit --audit-level moderate",
+    "deps:check": "npm outdated",
+    "deps:update": "npm update"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "ai-chat",
+    "chat-ui",
+    "keyboard-aware",
+    "native",
+    "mobile",
+    "typescript",
+    "react-native-nitro-modules",
+    "ui-components",
+    "chat-interface",
+    "ai-assistant",
+    "copilot",
+    "conversational-ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/khulnasoft/embedai.git"
+  },
+  "bugs": {
+    "url": "https://gitlab.com/khulnasoft/embedai/issues"
+  },
+  "author": {
+    "name": "Md Sulaiman",
+    "email": "infosulaimanbd@gmail.com",
+    "url": "https://gitlab.com/khulnasoft/embedai"
+  },
+  "license": "MIT",
+  "homepage": "https://gitlab.com/khulnasoft/embedai#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "@legendapp/list": "2.0.9",
+    "react-native-keyboard-controller": "1.20.1",
+    "use-latest-callback": "0.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "@types/react-native": "^0.72.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "eslint-plugin-react-compiler": "^19.1.0-rc.2",
+    "expo": "^54.0.12",
+    "expo-module-scripts": "^5.0.7",
+    "react-native": "0.81.4",
+    "react-native-reanimated": "4.1.2",
+    "typedoc": "^0.25.0",
+    "http-server": "^14.1.1",
+    "bundlewatch": "^0.3.3"
+  },
+  "peerDependencies": {
+    "expo": "*",
+    "react": ">=18.0.0",
+    "react-native": ">=0.70.0",
+    "react-native-nitro-modules": "*"
+  },
+  "peerDependenciesMeta": {
+    "react-native-nitro-modules": {
+      "optional": true
+    }
+  },
+  "bundlewatch": {
+    "files": [
+      {
+        "path": "build/index.js",
+        "maxSize": "50kb"
+      },
+      {
+        "path": "build/index.esm.js",
+        "maxSize": "45kb"
+      }
+    ]
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

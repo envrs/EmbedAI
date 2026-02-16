@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  embedai-dev:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspaces/embedai:cached
+      - node_modules:/workspaces/embedai/node_modules
+    command: sleep infinity
+    environment:
+      - NODE_ENV=development
+      - EXPO_DEBUG=true
+      - WATCHMAN_DISABLE_WATCHER=1
+    ports:
+      - "8080:8080"
+      - "19006:19006"
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+    network_mode: host
+
+volumes:
+  node_modules:

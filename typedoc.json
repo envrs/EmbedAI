@@ -1,0 +1,37 @@
+{
+  "entryPoints": ["src/index.ts"],
+  "out": "docs/api",
+  "theme": "default",
+  "includeVersion": true,
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeExternals": true,
+  "readme": "README.md",
+  "name": "embedai",
+  "tsconfig": "tsconfig.json",
+  "plugin": ["typedoc-plugin-markdown"],
+  "gitRevision": "main",
+  "sourceLinkTemplate": "https://gitlab.com/khulnasoft/embedai/-/blob/{gitRevision}/{path}#L{line}",
+  "navigation": {
+    "includeGroups": true,
+    "includeCategories": true
+  },
+  "categorizeByGroup": true,
+  "categoryOrder": [
+    "Core",
+    "Hooks",
+    "Components",
+    "Utilities",
+    "*"
+  ],
+  "sort": ["source-order"],
+  "kindSortOrder": [
+    "Class",
+    "Interface",
+    "Type alias",
+    "Variable",
+    "Function",
+    "Enum",
+    "Namespace"
+  ]
+}
