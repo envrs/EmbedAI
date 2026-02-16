@@ -1,0 +1,10 @@
+{
+  "uiViewClassName": "EmbedaiComposer",
+  "supportsRawText": false,
+  "bubblingEventTypes": {},
+  "directEventTypes": {},
+  "validAttributes": {
+    "stickToKeyboard": true,
+    "hybridRef": true
+  }
+}

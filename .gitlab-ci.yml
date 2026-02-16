@@ -1,0 +1,131 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  NODE_VERSION: "20"
+  CACHE_KEY: "$CI_COMMIT_REF_SLUG"
+
+cache:
+  key: $CACHE_KEY
+  paths:
+    - node_modules/
+    - .npm/
+
+before_script:
+  - export NVM_DIR="$HOME/.nvm"
+  - source /usr/local/opt/nvm/nvm.sh
+  - nvm use $NODE_VERSION
+  - npm ci --cache .npm --prefer-offline --no-audit
+
+test:
+  stage: test
+  script:
+    - npm run test
+  coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+    expire_in: 1 week
+  only:
+    - merge_requests
+    - main
+    - develop
+
+build:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+      - build/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+
+lint:
+  stage: test
+  script:
+    - npm run lint
+  allow_failure: true
+  only:
+    - merge_requests
+    - main
+    - develop
+
+type_check:
+  stage: test
+  script:
+    - npm run type-check
+  allow_failure: true
+  only:
+    - merge_requests
+    - main
+    - develop
+
+# React Native specific jobs
+android_build:
+  stage: build
+  script:
+    - cd embedai-native
+    - npm ci
+    - cd android
+    - ./gradlew assembleRelease
+  artifacts:
+    paths:
+      - embedai-native/android/app/build/outputs/apk/release/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+  tags:
+    - android
+
+ios_build:
+  stage: build
+  script:
+    - cd embedai-native
+    - npm ci
+    - cd ios
+    - pod install
+    - xcodebuild -workspace EmbedaiExample.xcworkspace -scheme EmbedaiExample -configuration Release -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' build
+  artifacts:
+    paths:
+      - embedai-native/ios/build/
+    expire_in: 1 week
+  only:
+    - main
+    - develop
+  tags:
+    - ios
+
+# Deploy to npm
+deploy_npm:
+  stage: deploy
+  script:
+    - echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > .npmrc
+    - npm publish --access public
+  only:
+    - tags
+  when: manual
+
+# Pages for documentation
+pages:
+  stage: deploy
+  script:
+    - cd docs
+    - npm ci
+    - npm run build
+    - mv build ../public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main

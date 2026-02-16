@@ -1,0 +1,20 @@
+{
+  "uiViewClassName": "Embedai",
+  "supportsRawText": false,
+  "bubblingEventTypes": {},
+  "directEventTypes": {},
+  "validAttributes": {
+    "shouldStartAtEnd": true,
+    "scrollOnFooterSizeUpdate": true,
+    "scrollEndReachedThreshold": true,
+    "additionalContentInsets": true,
+    "additionalScrollIndicatorInsets": true,
+    "mainScrollViewID": true,
+    "penultimateCellIndex": true,
+    "shouldApplyContentInsets": true,
+    "applyContentInsetDelay": true,
+    "onWillApplyContentInsets": true,
+    "onScrolledNearEndChange": true,
+    "hybridRef": true
+  }
+}
